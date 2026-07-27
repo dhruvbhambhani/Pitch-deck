@@ -128,7 +128,7 @@ function OhioSlide() {
 
   return (
     <div className="w-full h-full flex flex-col px-20 py-16">
-      <SlideHeader tag="Third Parties" slide="02 / 08" />
+      <SlideHeader tag="Third Parties" slide="02 / 09" />
       <h2
         className="text-5xl font-semibold leading-tight mb-4 max-w-2xl"
         style={{ fontFamily: "Playfair Display, serif", color: "var(--foreground)" }}
@@ -180,7 +180,7 @@ function PhilosophySlide() {
   return (
     <div className="w-full h-full flex px-20 py-16 gap-16">
       <div className="flex-1 flex flex-col">
-        <SlideHeader tag="Our Philosophy" slide="03 / 08" />
+        <SlideHeader tag="Our Philosophy" slide="03 / 09" />
         <h2
           className="text-5xl font-semibold leading-tight mb-8"
           style={{ fontFamily: "Playfair Display, serif", color: "var(--foreground)" }}
@@ -246,7 +246,7 @@ function PhilosophySlide() {
 function HybridModelSlide() {
   return (
     <div className="w-full h-full flex flex-col px-20 py-16">
-      <SlideHeader tag="The Hybrid Model" slide="04 / 08" />
+      <SlideHeader tag="The Hybrid Model" slide="04 / 09" />
       <h2
         className="text-5xl font-semibold leading-tight mb-4"
         style={{ fontFamily: "Playfair Display, serif", color: "var(--foreground)" }}
@@ -354,7 +354,7 @@ function TechnicalSlide() {
 
   return (
     <div className="w-full h-full flex flex-col px-20 py-16">
-      <SlideHeader tag="The Technical Solution" slide="05 / 08" />
+      <SlideHeader tag="The Technical Solution" slide="05 / 09" />
       <h2
         className="text-5xl font-semibold leading-tight mb-4 max-w-2xl"
         style={{ fontFamily: "Playfair Display, serif", color: "var(--foreground)" }}
@@ -401,12 +401,386 @@ function TechnicalSlide() {
   );
 }
 
-// ─── Slide 6: Not a Solo Pitch ──────────────────────────────────────────────────
+// ─── Slide 6: Simulation Environment ───────────────────────────────────────────
+function SimulationSlide() {
+  return (
+    <div className="w-full h-full flex flex-col px-20 py-16">
+      <style>{`
+        @media (prefers-reduced-motion: no-preference) {
+          .sim-weld-travel { animation: simWeldTravel 9s linear infinite; }
+          .sim-weld-travel-half { animation: simWeldTravelHalf 9s linear infinite; }
+          .sim-bead { animation: simBead 9s linear infinite; }
+          .sim-flicker { animation: simFlicker 0.36s steps(3) infinite; }
+          .sim-spark { animation: simSpark 0.7s ease-out infinite; }
+          .sim-led { animation: simBlink 1.6s steps(1) infinite; }
+          .sim-sway-l { transform-box: fill-box; transform-origin: 50% 92%; animation: simSwayL 5s ease-in-out infinite alternate; }
+          .sim-sway-r { transform-box: fill-box; transform-origin: 50% 92%; animation: simSwayR 5.6s ease-in-out infinite alternate; }
+          .sim-sync-arc { animation: simDash 3s linear infinite; }
+          .sim-pulse-dot { animation: simPulse 1.8s ease-in-out infinite; }
+          .sim-progress-fill { animation: simProgress 9s linear infinite; }
+        }
+        @keyframes simWeldTravel { from { transform: translateY(0); } to { transform: translateY(167px); } }
+        @keyframes simWeldTravelHalf { from { transform: translateY(0); } to { transform: translateY(83.5px); } }
+        @keyframes simBead { from { stroke-dashoffset: 167; } to { stroke-dashoffset: 0; } }
+        @keyframes simFlicker {
+          0% { opacity: 1; transform: scale(1); }
+          33% { opacity: 0.75; transform: scale(0.92); }
+          66% { opacity: 0.9; transform: scale(1.06); }
+          100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes simSpark {
+          0% { transform: translate(0, 0); opacity: 1; }
+          100% { transform: translate(var(--sx), var(--sy)); opacity: 0; }
+        }
+        @keyframes simBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+        @keyframes simSwayL { from { transform: rotate(-0.3deg); } to { transform: rotate(0.3deg); } }
+        @keyframes simSwayR { from { transform: rotate(0.3deg); } to { transform: rotate(-0.3deg); } }
+        @keyframes simDash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -36; } }
+        @keyframes simPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+        @keyframes simProgress { from { width: 0%; } to { width: 100%; } }
+      `}</style>
+
+      <SlideHeader tag="Simulation Preview" slide="06 / 09" />
+      <h2
+        className="text-5xl font-semibold leading-tight mb-3 max-w-3xl"
+        style={{ fontFamily: "Playfair Display, serif", color: "var(--foreground)" }}
+      >
+        The hold-and-weld cell, simulated.
+      </h2>
+      <p className="text-base mb-6 max-w-2xl" style={{ fontFamily: "DM Sans, sans-serif", color: "var(--muted-foreground)" }}>
+        The coordination scenario the POC will prove: R1 and R2 hold two sheets in alignment while W1 lays the weld
+        bead — all three arms driven by one coordinated kinematic plan.
+      </p>
+
+      <div className="flex gap-6 flex-1 min-h-0">
+        {/* Simulation scene */}
+        <div
+          className="flex-1 rounded-sm overflow-hidden relative"
+          style={{ background: "var(--card)", border: "1px solid var(--border)" }}
+        >
+          <svg viewBox="0 0 1000 560" className="absolute inset-0 w-full h-full" style={{ overflow: "visible" }} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated simulation of two holding robots and one welding robot joining two metal sheets">
+            <defs>
+              <linearGradient id="simWall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#161C1E" />
+                <stop offset="100%" stopColor="#1B2224" />
+              </linearGradient>
+              <linearGradient id="simFloor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#242E30" />
+                <stop offset="100%" stopColor="#192022" />
+              </linearGradient>
+              <linearGradient id="simSheetL" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#5C6769" />
+                <stop offset="55%" stopColor="#4B5658" />
+                <stop offset="100%" stopColor="#3F494B" />
+              </linearGradient>
+              <linearGradient id="simSheetR" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#535E60" />
+                <stop offset="55%" stopColor="#444F51" />
+                <stop offset="100%" stopColor="#394446" />
+              </linearGradient>
+              <radialGradient id="simLampGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0%" stopColor="#F4F4F2" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#F4F4F2" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="simWeldGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0%" stopColor="#FFD9A0" stopOpacity="0.95" />
+                <stop offset="35%" stopColor="#FF9E3D" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#FF7A00" stopOpacity="0" />
+              </radialGradient>
+              <pattern id="simHazard" width="18" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)">
+                <rect width="18" height="10" fill="#1A1F21" />
+                <rect width="9" height="10" fill="#A8913C" />
+              </pattern>
+              <filter id="simBlur" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="3" />
+              </filter>
+            </defs>
+
+            {/* ── Backdrop: wall (bleeds past the viewBox so the card is filled edge to edge) ── */}
+            <rect x="-170" y="0" width="1340" height="382" fill="url(#simWall)" />
+
+            {/* Roof trusses */}
+            <g stroke="rgba(244,244,242,0.07)" strokeWidth="1.5">
+              <line x1="-170" y1="16" x2="1170" y2="16" />
+              <line x1="-170" y1="58" x2="1170" y2="58" />
+              {Array.from({ length: 21 }, (_, i) => i * 66 - 170).map((x) => (
+                <g key={x}>
+                  <line x1={x} y1="58" x2={x + 33} y2="16" />
+                  <line x1={x + 33} y1="16" x2={x + 66} y2="58" />
+                  <line x1={x + 33} y1="16" x2={x + 33} y2="58" />
+                </g>
+              ))}
+            </g>
+
+            {/* Steel column */}
+            <g>
+              <rect x="112" y="16" width="16" height="366" fill="#232C2E" stroke="#2E393B" strokeWidth="1" />
+              <rect x="106" y="374" width="28" height="8" fill="#2A3436" />
+              <line x1="120" y1="30" x2="120" y2="370" stroke="rgba(244,244,242,0.05)" strokeWidth="2" />
+            </g>
+
+            {/* Hanging bay lights */}
+            {[310, 500, 690].map((x) => (
+              <g key={x}>
+                <line x1={x} y1="58" x2={x} y2="88" stroke="#2A3436" strokeWidth="2" />
+                <path d={`M ${x - 16} 98 L ${x + 16} 98 L ${x + 9} 86 L ${x - 9} 86 Z`} fill="#2C3638" />
+                <ellipse cx={x} cy="104" rx="42" ry="11" fill="url(#simLampGlow)" />
+                <line x1={x - 14} y1="98" x2={x + 14} y2="98" stroke="#F4F4F2" strokeOpacity="0.25" strokeWidth="1.5" />
+              </g>
+            ))}
+
+            {/* Control cabinet */}
+            <g>
+              <rect x="848" y="242" width="90" height="122" fill="#20282A" stroke="rgba(244,244,242,0.12)" strokeWidth="1" rx="2" />
+              <line x1="893" y1="242" x2="893" y2="364" stroke="rgba(244,244,242,0.08)" strokeWidth="1" />
+              <rect x="858" y="270" width="26" height="16" fill="#161C1E" stroke="rgba(244,244,242,0.1)" strokeWidth="0.8" />
+              <rect x="902" y="270" width="26" height="34" fill="#161C1E" stroke="rgba(244,244,242,0.1)" strokeWidth="0.8" />
+              <circle className="sim-led" cx="862" cy="256" r="2.5" fill="var(--accent)" />
+              <circle className="sim-led" cx="872" cy="256" r="2.5" fill="var(--accent)" style={{ animationDelay: "0.5s" }} />
+              <circle className="sim-led" cx="882" cy="256" r="2.5" fill="#96A39C" style={{ animationDelay: "1.1s" }} />
+            </g>
+
+            {/* Safety fence posts */}
+            <g stroke="rgba(244,244,242,0.1)" strokeWidth="2">
+              <line x1="28" y1="300" x2="28" y2="382" />
+              <line x1="62" y1="300" x2="62" y2="382" />
+              <line x1="20" y1="316" x2="70" y2="316" />
+              <line x1="20" y1="348" x2="70" y2="348" />
+              <line x1="938" y1="300" x2="938" y2="382" />
+              <line x1="972" y1="300" x2="972" y2="382" />
+              <line x1="930" y1="316" x2="980" y2="316" />
+              <line x1="930" y1="348" x2="980" y2="348" />
+            </g>
+
+            {/* ── Floor ── */}
+            <rect x="-170" y="382" width="1340" height="178" fill="url(#simFloor)" />
+            <g stroke="rgba(244,244,242,0.05)" strokeWidth="1">
+              {[398, 418, 442, 470, 502, 538].map((y) => (
+                <line key={y} x1="-170" y1={y} x2="1170" y2={y} />
+              ))}
+              {[100, 200, 300, 400, 500, 600, 700, 800, 900].map((xh) => (
+                <line key={xh} x1={xh} y1="382" x2={500 + (xh - 500) * 2.2} y2="560" />
+              ))}
+            </g>
+            {/* Hazard stripe: cell boundary */}
+            <rect x="140" y="524" width="720" height="10" fill="url(#simHazard)" opacity="0.5" />
+            {/* Painted walkway line */}
+            <line x1="-170" y1="548" x2="1170" y2="548" stroke="rgba(244,244,242,0.12)" strokeWidth="2" strokeDasharray="26 18" />
+
+            {/* ── Coordinated-plan sync arc ── */}
+            <path
+              className="sim-sync-arc"
+              d="M 205 400 C 300 150, 700 150, 795 400"
+              fill="none"
+              stroke="var(--accent)"
+              strokeOpacity="0.35"
+              strokeWidth="1.5"
+              strokeDasharray="4 8"
+            />
+
+            {/* ── Holding robot R1 (left) ── */}
+            <g>
+              <rect x="150" y="486" width="110" height="12" rx="2" fill="#2B3436" stroke="#3A4547" strokeWidth="1" />
+              {[162, 190, 220, 248].map((x) => (
+                <circle key={x} cx={x} cy="492" r="2.2" fill="#1A2022" />
+              ))}
+              <rect x="183" y="440" width="44" height="48" rx="3" fill="#333E40" stroke="#465254" strokeWidth="1" />
+              <g className="sim-sway-l">
+                <line x1="205" y1="440" x2="272" y2="318" stroke="#3A4547" strokeWidth="26" strokeLinecap="round" />
+                <line x1="208" y1="434" x2="273" y2="320" stroke="#4A5759" strokeWidth="4" strokeLinecap="round" opacity="0.7" />
+                <line x1="272" y1="318" x2="368" y2="264" stroke="#3A4547" strokeWidth="18" strokeLinecap="round" />
+                <line x1="274" y1="314" x2="366" y2="262" stroke="#4A5759" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+                <circle cx="272" cy="318" r="14" fill="#333E40" stroke="#4A5759" strokeWidth="1.5" />
+                <circle cx="272" cy="318" r="8" fill="none" stroke="var(--accent)" strokeOpacity="0.6" strokeWidth="1.5" />
+                <circle cx="368" cy="264" r="10" fill="#333E40" stroke="#4A5759" strokeWidth="1.5" />
+                <circle cx="368" cy="264" r="5" fill="none" stroke="var(--accent)" strokeOpacity="0.6" strokeWidth="1.2" />
+              </g>
+              <circle cx="205" cy="440" r="18" fill="#333E40" stroke="#4A5759" strokeWidth="1.5" />
+              <circle cx="205" cy="440" r="11" fill="none" stroke="var(--accent)" strokeOpacity="0.6" strokeWidth="1.5" />
+            </g>
+
+            {/* ── Holding robot R2 (right, mirrored) ── */}
+            <g>
+              <rect x="740" y="486" width="110" height="12" rx="2" fill="#2B3436" stroke="#3A4547" strokeWidth="1" />
+              {[752, 780, 810, 838].map((x) => (
+                <circle key={x} cx={x} cy="492" r="2.2" fill="#1A2022" />
+              ))}
+              <rect x="773" y="440" width="44" height="48" rx="3" fill="#333E40" stroke="#465254" strokeWidth="1" />
+              <g className="sim-sway-r">
+                <line x1="795" y1="440" x2="728" y2="318" stroke="#3A4547" strokeWidth="26" strokeLinecap="round" />
+                <line x1="792" y1="434" x2="727" y2="320" stroke="#4A5759" strokeWidth="4" strokeLinecap="round" opacity="0.7" />
+                <line x1="728" y1="318" x2="632" y2="264" stroke="#3A4547" strokeWidth="18" strokeLinecap="round" />
+                <line x1="726" y1="314" x2="634" y2="262" stroke="#4A5759" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+                <circle cx="728" cy="318" r="14" fill="#333E40" stroke="#4A5759" strokeWidth="1.5" />
+                <circle cx="728" cy="318" r="8" fill="none" stroke="var(--accent)" strokeOpacity="0.6" strokeWidth="1.5" />
+                <circle cx="632" cy="264" r="10" fill="#333E40" stroke="#4A5759" strokeWidth="1.5" />
+                <circle cx="632" cy="264" r="5" fill="none" stroke="var(--accent)" strokeOpacity="0.6" strokeWidth="1.2" />
+              </g>
+              <circle cx="795" cy="440" r="18" fill="#333E40" stroke="#4A5759" strokeWidth="1.5" />
+              <circle cx="795" cy="440" r="11" fill="none" stroke="var(--accent)" strokeOpacity="0.6" strokeWidth="1.5" />
+            </g>
+
+            {/* ── Metal sheets ── */}
+            <g>
+              <polygon points="358,252 500,246 500,428 358,448" fill="url(#simSheetL)" />
+              <line x1="358" y1="252" x2="500" y2="246" stroke="#9AA5A6" strokeWidth="2" />
+              <line x1="358" y1="252" x2="358" y2="448" stroke="#7D8A8C" strokeWidth="1.2" />
+              <polygon points="500,246 642,252 642,448 500,428" fill="url(#simSheetR)" />
+              <line x1="500" y1="246" x2="642" y2="252" stroke="#8E999A" strokeWidth="2" />
+              <line x1="642" y1="252" x2="642" y2="448" stroke="#727F81" strokeWidth="1.2" />
+              {/* brushed-steel streaks */}
+              <g stroke="rgba(244,244,242,0.06)" strokeWidth="1">
+                <line x1="380" y1="280" x2="380" y2="430" />
+                <line x1="424" y1="272" x2="424" y2="432" />
+                <line x1="466" y1="264" x2="466" y2="428" />
+                <line x1="534" y1="264" x2="534" y2="428" />
+                <line x1="576" y1="272" x2="576" y2="432" />
+                <line x1="620" y1="280" x2="620" y2="430" />
+              </g>
+              {/* seam gap */}
+              <line x1="500" y1="246" x2="500" y2="428" stroke="#141A1C" strokeWidth="2.5" />
+            </g>
+
+            {/* ── Gripper fingers clamping sheet edges ── */}
+            <g>
+              <line x1="368" y1="264" x2="386" y2="256" stroke="#333E40" strokeWidth="12" strokeLinecap="round" />
+              <rect x="384" y="240" width="22" height="6" rx="2" fill="#2B3436" stroke="#4A5759" strokeWidth="1" />
+              <rect x="384" y="256" width="22" height="6" rx="2" fill="#2B3436" stroke="#4A5759" strokeWidth="1" />
+              <line x1="632" y1="264" x2="614" y2="256" stroke="#333E40" strokeWidth="12" strokeLinecap="round" />
+              <rect x="594" y="240" width="22" height="6" rx="2" fill="#2B3436" stroke="#4A5759" strokeWidth="1" />
+              <rect x="594" y="256" width="22" height="6" rx="2" fill="#2B3436" stroke="#4A5759" strokeWidth="1" />
+            </g>
+
+            {/* ── Weld bead (grows along seam, in sync with torch) ── */}
+            <path className="sim-bead" d="M 500 253 L 500 420" fill="none" stroke="#FFB45C" strokeWidth="3.5" strokeDasharray="167" strokeDashoffset="167" strokeLinecap="round" />
+            <path className="sim-bead" d="M 500 253 L 500 420" fill="none" stroke="#FFE9C8" strokeWidth="1.2" strokeDasharray="167" strokeDashoffset="167" strokeLinecap="round" />
+
+            {/* ── Welding robot W1: ceiling gantry ── */}
+            <g>
+              <rect x="350" y="40" width="8" height="26" fill="#2A3436" />
+              <rect x="642" y="40" width="8" height="26" fill="#2A3436" />
+              <rect x="330" y="64" width="340" height="12" rx="2" fill="#262F31" stroke="#3A4547" strokeWidth="1" />
+              <rect x="564" y="58" width="52" height="24" rx="3" fill="#333E40" stroke="#4A5759" strokeWidth="1.5" />
+              <circle cx="590" cy="70" r="5" fill="none" stroke="var(--accent)" strokeOpacity="0.6" strokeWidth="1.5" />
+              {/* telescoping Z-axis, offset right of the seam so the rod never covers the weld bead */}
+              <rect x="580" y="82" width="20" height="118" rx="2" fill="#2C3638" stroke="#3A4547" strokeWidth="1" />
+              <g className="sim-weld-travel-half">
+                <rect x="583" y="96" width="14" height="130" rx="2" fill="#333E40" stroke="#424E50" strokeWidth="1" />
+              </g>
+              <g className="sim-weld-travel">
+                <rect x="586" y="140" width="8" height="78" rx="1.5" fill="#3A4547" stroke="#4A5759" strokeWidth="1" />
+                <rect x="556" y="216" width="44" height="20" rx="3" fill="#333E40" stroke="#4A5759" strokeWidth="1.5" />
+                <circle cx="558" cy="234" r="7" fill="#2B3436" stroke="var(--accent)" strokeOpacity="0.6" strokeWidth="1.5" />
+                <line x1="558" y1="234" x2="508" y2="249" stroke="#323C3E" strokeWidth="7" strokeLinecap="round" />
+                <line x1="508" y1="249" x2="501" y2="253" stroke="#9A7350" strokeWidth="3.5" strokeLinecap="round" />
+                {/* weld effects at torch tip */}
+                <g className="sim-flicker" style={{ transformBox: "fill-box", transformOrigin: "center" }}>
+                  <circle cx="500" cy="253" r="16" fill="url(#simWeldGlow)" filter="url(#simBlur)" />
+                  <circle cx="500" cy="253" r="3.5" fill="#FFFFFF" />
+                </g>
+                {[
+                  { sx: "-14px", sy: "10px", d: "0s" },
+                  { sx: "12px", sy: "13px", d: "0.12s" },
+                  { sx: "-9px", sy: "16px", d: "0.28s" },
+                  { sx: "16px", sy: "5px", d: "0.4s" },
+                  { sx: "-16px", sy: "-3px", d: "0.52s" },
+                  { sx: "7px", sy: "18px", d: "0.6s" },
+                  { sx: "-5px", sy: "-12px", d: "0.34s" },
+                ].map((s, i) => (
+                  <circle
+                    key={i}
+                    className="sim-spark"
+                    cx="500"
+                    cy="253"
+                    r="1.6"
+                    fill="#FFC46A"
+                    style={{ "--sx": s.sx, "--sy": s.sy, animationDelay: s.d } as React.CSSProperties}
+                  />
+                ))}
+              </g>
+            </g>
+
+            {/* ── Labels / HUD ── */}
+            <g fontFamily="DM Sans, sans-serif" fontSize="11" letterSpacing="2.2" fill="var(--muted-foreground)">
+              <text x="96" y="176">R1 — HOLD</text>
+              <line x1="150" y1="184" x2="242" y2="308" stroke="var(--muted-foreground)" strokeOpacity="0.4" strokeWidth="1" />
+              <text x="828" y="176" textAnchor="end">R2 — HOLD</text>
+              <line x1="850" y1="184" x2="758" y2="308" stroke="var(--muted-foreground)" strokeOpacity="0.4" strokeWidth="1" />
+              <text x="704" y="52">W1 — WELD</text>
+              <line x1="700" y1="56" x2="620" y2="68" stroke="var(--muted-foreground)" strokeOpacity="0.4" strokeWidth="1" />
+              <text x="548" y="474">SEAM</text>
+              <line x1="542" y1="470" x2="504" y2="432" stroke="var(--muted-foreground)" strokeOpacity="0.4" strokeWidth="1" />
+              <text x="500" y="176" textAnchor="middle" fill="var(--accent)" fillOpacity="0.85" fontSize="10" letterSpacing="2.6">
+                COORDINATED PLAN · 250 HZ SYNC
+              </text>
+            </g>
+          </svg>
+        </div>
+
+        {/* Telemetry sidebar */}
+        <div className="w-64 flex-shrink-0 flex flex-col gap-3">
+          <div className="p-5 rounded-sm" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
+            <p className="text-xs tracking-widest uppercase mb-2" style={{ fontFamily: "DM Sans, sans-serif", color: "var(--muted-foreground)" }}>
+              Sync Status
+            </p>
+            <div className="flex items-center gap-2.5">
+              <span className="sim-pulse-dot w-2 h-2 rounded-full flex-shrink-0" style={{ background: "var(--accent)" }} />
+              <p className="text-sm font-medium" style={{ fontFamily: "DM Sans, sans-serif", color: "var(--foreground)" }}>
+                LOCKED
+              </p>
+            </div>
+            <p className="text-xs mt-1.5 leading-relaxed" style={{ fontFamily: "DM Sans, sans-serif", color: "var(--muted-foreground)" }}>
+              Single kinematic plan — MoveIt 2
+            </p>
+          </div>
+
+          <div className="p-5 rounded-sm" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
+            <p className="text-xs tracking-widest uppercase mb-2" style={{ fontFamily: "DM Sans, sans-serif", color: "var(--muted-foreground)" }}>
+              R1 / R2 Force-Torque
+            </p>
+            <p className="text-sm font-medium" style={{ fontFamily: "DM Sans, sans-serif", color: "var(--accent)" }}>
+              12.4 N drift
+            </p>
+            <p className="text-xs mt-1.5 leading-relaxed" style={{ fontFamily: "DM Sans, sans-serif", color: "var(--muted-foreground)" }}>
+              Corrected in 3 ms — hands-off
+            </p>
+          </div>
+
+          <div className="p-5 rounded-sm" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
+            <p className="text-xs tracking-widest uppercase mb-3" style={{ fontFamily: "DM Sans, sans-serif", color: "var(--muted-foreground)" }}>
+              Weld Progress
+            </p>
+            <div className="h-1 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
+              <div className="sim-progress-fill h-full rounded-full" style={{ background: "var(--accent)", width: "0%" }} />
+            </div>
+            <p className="text-xs mt-2.5 leading-relaxed" style={{ fontFamily: "DM Sans, sans-serif", color: "var(--muted-foreground)" }}>
+              Seam A-01 · torch tracking nominal
+            </p>
+          </div>
+
+          <div className="p-5 rounded-sm" style={{ background: "var(--card)", border: "1px solid var(--border)" }}>
+            <p className="text-xs tracking-widest uppercase mb-2" style={{ fontFamily: "DM Sans, sans-serif", color: "var(--muted-foreground)" }}>
+              Vision
+            </p>
+            <p className="text-sm font-medium" style={{ fontFamily: "DM Sans, sans-serif", color: "var(--accent)" }}>
+              3D scan: +0.8 mm variance
+            </p>
+            <p className="text-xs mt-1.5 leading-relaxed" style={{ fontFamily: "DM Sans, sans-serif", color: "var(--muted-foreground)" }}>
+              Path auto-corrected mid-run
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Slide 7: Not a Solo Pitch ──────────────────────────────────────────────────
 function CapitalSlide() {
   return (
     <div className="w-full h-full flex px-20 py-16 gap-14">
       <div className="flex-1 flex flex-col">
-        <SlideHeader tag="Not a Solo Pitch" slide="06 / 08" />
+        <SlideHeader tag="Not a Solo Pitch" slide="07 / 09" />
         <h2
           className="text-5xl font-semibold leading-tight mb-6"
           style={{ fontFamily: "Playfair Display, serif", color: "var(--foreground)" }}
@@ -499,7 +873,7 @@ function RoadmapSlide() {
 
   return (
     <div className="w-full h-full flex flex-col px-20 py-16">
-      <SlideHeader tag="12-Month Roadmap" slide="07 / 08" />
+      <SlideHeader tag="12-Month Roadmap" slide="08 / 09" />
       <h2
         className="text-5xl font-semibold leading-tight mb-4"
         style={{ fontFamily: "Playfair Display, serif", color: "var(--foreground)" }}
@@ -551,7 +925,7 @@ function AskSlide() {
   return (
     <div className="w-full h-full flex px-20 py-16 gap-14">
       <div className="flex-1 flex flex-col">
-        <SlideHeader tag="The Ask & Alignment" slide="08 / 08" />
+        <SlideHeader tag="The Ask & Alignment" slide="09 / 09" />
         <h2
           className="text-5xl font-semibold leading-tight mb-8"
           style={{ fontFamily: "Playfair Display, serif", color: "var(--foreground)" }}
@@ -619,6 +993,7 @@ const SLIDES = [
   { id: "philosophy", Component: PhilosophySlide },
   { id: "hybrid", Component: HybridModelSlide },
   { id: "technical", Component: TechnicalSlide },
+  { id: "simulation", Component: SimulationSlide },
   { id: "capital", Component: CapitalSlide },
   { id: "roadmap", Component: RoadmapSlide },
   { id: "ask", Component: AskSlide },
