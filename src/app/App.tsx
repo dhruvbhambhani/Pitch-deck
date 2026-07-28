@@ -938,7 +938,7 @@ function AskSlide() {
           {[
             {
               label: "Phase 1 Approval",
-              detail: "Greenlight the 90-day audit and hiring process for the small core team. Total Phase 1 cost is minimal. I'm willing to hold a follow-up meeting with you, Bryce, and anyone else who might have insight here, to get a better idea of applications.",
+              detail: "Greenlight the 90-day audit and research process for the small core team. Total Phase 1 cost is minimal. I'm willing to hold a follow-up meeting with you, Bryce, and anyone else who might have insight here, to get a better idea of applications.",
               owner: "CEO / Board",
             },
             {
