@@ -849,7 +849,7 @@ function RoadmapSlide() {
   const phases = [
     {
       label: "Months 1–3",
-      name: "90-Day Audit & Recruit",
+      name: "90-Day Audit & Research",
       color: "var(--accent)",
       items: [
         "Audit pilot plant third-party bottlenecks",
